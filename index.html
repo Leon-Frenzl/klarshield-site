@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KlarShield — Lokaler KI-Datenschutz für ChatGPT, Claude &amp; Gemini</title>
+  <meta name="description" content="KlarShield maskiert E-Mails, IBANs, Steuer-IDs, Namen und vertrauliche Begriffe 100 % lokal im Browser vor ChatGPT, Claude & Gemini und stellt Antworten direkt wieder her.">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="KlarShield Startseite">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2L4 5.5V11.5C4 16.7 7.4 21.4 12 22.8C16.6 21.4 20 16.7 20 11.5V5.5L12 2Z" fill="#0f766e"/>
+          <path d="M9 12.2L11.1 14.3L15.4 9.8" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>KlarShield</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Hauptnavigation">
+        <a href="#how-it-works" data-de="So funktioniert's" data-en="How it works">So funktioniert's</a>
+        <a href="#coverage" data-de="Erkennung" data-en="Coverage">Erkennung</a>
+        <a href="#pricing" data-de="Preise" data-en="Pricing">Preise</a>
+        <a href="#privacy" data-de="Datenschutz" data-en="Privacy">Datenschutz</a>
+        <a href="#legal" data-de="Impressum" data-en="Legal">Impressum</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-toggle" role="group" aria-label="Sprache wählen / Select language">
+          <button type="button" class="lang-btn" id="btn-de" aria-pressed="true">DE</button>
+          <button type="button" class="lang-btn" id="btn-en" aria-pressed="false">EN</button>
+        </div>
+        <a class="btn btn-primary btn-sm" href="#pricing" data-de="Kostenlos starten" data-en="Get Started Free">Kostenlos starten</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero + Live Interactive Preview -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow" data-de="100 % lokal · Chrome &amp; Edge · Keine Server" data-en="100% Local · Chrome &amp; Edge · Zero Servers">
+            100 % lokal · Chrome &amp; Edge · Keine Server
+          </span>
+          <h1 data-de="Nutze ChatGPT, Claude &amp; Gemini ohne Kundendaten preiszugeben." data-en="Use ChatGPT, Claude &amp; Gemini without leaking client data.">
+            Nutze ChatGPT, Claude &amp; Gemini ohne Kundendaten preiszugeben.
+          </h1>
+          <p class="hero-sub" data-de="KlarShield ersetzt sensible Daten wie E-Mails, IBANs, Steuer-IDs und Namen direkt im Browser durch konsistente Platzhalter — und stellt KI-Antworten lokal mit einem Klick wieder her." data-en="KlarShield replaces sensitive data like emails, IBANs, tax IDs, and names directly in your browser with consistent placeholders — and restores AI replies locally with one click.">
+            KlarShield ersetzt sensible Daten wie E-Mails, IBANs, Steuer-IDs und Namen direkt im Browser durch konsistente Platzhalter — und stellt KI-Antworten lokal mit einem Klick wieder her.
+          </p>
+
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#install-chrome" data-de="Zu Chrome / Edge hinzufügen — 0 €" data-en="Add to Chrome / Edge — Free">
+              Zu Chrome / Edge hinzufügen — 0 €
+            </a>
+            <a class="btn btn-secondary" href="#pricing" data-de="Free vs. Pro vergleichen" data-en="Compare Free vs. Pro">
+              Free vs. Pro vergleichen
+            </a>
+          </div>
+
+          <ul class="trust-row">
+            <li data-de="✓ Kein Cloud-Backend" data-en="✓ Zero cloud backend">✓ Kein Cloud-Backend</li>
+            <li data-de="✓ Kein Tracking &amp; keine Cookies" data-en="✓ Zero tracking &amp; no cookies">✓ Kein Tracking &amp; keine Cookies</li>
+            <li data-de="✓ Speziell für DACH &amp; EN" data-en="✓ Built for DACH &amp; EN">✓ Speziell für DACH &amp; EN</li>
+          </ul>
+        </div>
+
+        <!-- Live Interactive Demo -->
+        <div class="demo-card" aria-label="Interaktive Vorschau / Interactive Preview">
+          <div class="demo-bar">
+            <span data-de="Live-Vorschau (100 % lokal im Browser)" data-en="Live Preview (100% local in your browser)">Live-Vorschau (100 % lokal im Browser)</span>
+            <span class="demo-badge" id="demo-status" data-de="Bereit" data-en="Ready">Bereit</span>
+          </div>
+          <div class="demo-body">
+            <label class="demo-label" for="demo-input">
+              <span data-de="1. Dein Prompt (bearbeitbar)" data-en="1. Your Prompt (editable)">1. Dein Prompt (bearbeitbar)</span>
+              <span id="demo-count"></span>
+            </label>
+            <textarea id="demo-input" class="demo-textarea" spellcheck="false">Bitte formuliere eine Zahlungserinnerung an Frau Anna Weber (anna.weber@muster-gmbh.de, Tel. +49 170 1234567) für die IBAN DE89370400440532013000 und USt-IdNr. DE123456789.</textarea>
+
+            <div class="demo-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-mask" data-de="Lokal maskieren" data-en="Mask Locally">Lokal maskieren</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-restore" data-de="KI-Antwort wiederherstellen" data-en="Restore AI Reply">KI-Antwort wiederherstellen</button>
+            </div>
+
+            <div class="demo-label">
+              <span id="demo-output-label" data-de="2. Was die KI sieht (maskiert)" data-en="2. What the AI sees (masked)">2. Was die KI sieht (maskiert)</span>
+            </div>
+            <div id="demo-output" class="demo-output" aria-live="polite"></div>
+            <p class="demo-note" data-de="Diese Vorschau läuft direkt in dieser Seite. Es werden keine Daten versendet." data-en="This preview runs right inside this page. Zero data is transmitted.">
+              Diese Vorschau läuft direkt in dieser Seite. Es werden keine Daten versendet.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Step Explanation -->
+    <section id="how-it-works" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-de="In 3 Schritten sicher mit KI arbeiten" data-en="Work safely with AI in 3 steps">In 3 Schritten sicher mit KI arbeiten</h2>
+          <p data-de="Kein umständliches manuelles Schwärzen mehr. Der volle Kontext bleibt für die KI erhalten." data-en="No more tedious manual redaction. The AI keeps full context without seeing real identities.">
+            Kein umständliches manuelles Schwärzen mehr. Der volle Kontext bleibt für die KI erhalten.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="card">
+            <div class="step-num">1</div>
+            <h3 data-de="Normal schreiben oder einfügen" data-en="Write or paste naturally">Normal schreiben oder einfügen</h3>
+            <p data-de="Arbeite wie gewohnt in ChatGPT, Claude oder Gemini. KlarShield prüft deinen Text direkt im Eingabefeld." data-en="Work as usual in ChatGPT, Claude, or Gemini. KlarShield inspects your prompt right inside the input box.">
+              Arbeite wie gewohnt in ChatGPT, Claude oder Gemini. KlarShield prüft deinen Text direkt im Eingabefeld.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="step-num">2</div>
+            <h3 data-de="Konsistent lokal maskieren" data-en="Consistent local masking">Konsistent lokal maskieren</h3>
+            <p data-de="Sensible Werte werden lokal durch nummerierte Platzhalter wie [PERSON_1] oder [IBAN_1] ersetzt. Die KI versteht jeden Zusammenhang." data-en="Sensitive items are replaced locally with numbered placeholders like [PERSON_1] or [IBAN_1]. The AI keeps full context.">
+              Sensible Werte werden lokal durch nummerierte Platzhalter wie [PERSON_1] oder [IBAN_1] ersetzt. Die KI versteht jeden Zusammenhang.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="step-num">3</div>
+            <h3 data-de="Antwort lokal wiederherstellen" data-en="Restore replies locally">Antwort lokal wiederherstellen</h3>
+            <p data-de="Sobald die KI antwortet, setzt KlarShield die Originalwerte lokal auf deinem Bildschirm wieder ein — bereit zum Kopieren." data-en="When the AI responds, KlarShield restores your original values locally on your screen — ready to copy and send.">
+              Sobald die KI antwortet, setzt KlarShield die Originalwerte lokal auf deinem Bildschirm wieder ein — bereit zum Kopieren.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Coverage -->
+    <section id="coverage" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-de="Speziell für DACH- &amp; internationale Geschäftsdaten" data-en="Built for DACH &amp; international business data">Speziell für DACH- &amp; internationale Geschäftsdaten</h2>
+          <p data-de="Minimale Berechtigungen, maximale Präzision im Alltag für Freelancer, Kanzleien, Berater und Teams." data-en="Minimal permissions, high everyday precision for freelancers, consultants, agencies, and teams.">
+            Minimale Berechtigungen, maximale Präzision im Alltag für Freelancer, Kanzleien, Berater und Teams.
+          </p>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <h3 data-de="Erkannte Datenarten" data-en="Detected Data Types">Erkannte Datenarten</h3>
+            <p data-de="Einzeln ein- und ausschaltbar — plus eigene Begriffe über die Watchlist." data-en="Toggle every category individually — plus add your own confidential terms.">
+              Einzeln ein- und ausschaltbar — plus eigene Begriffe über die Watchlist.
+            </p>
+            <div class="chips">
+              <span class="chip">E-Mail</span>
+              <span class="chip">IBAN</span>
+              <span class="chip" data-de="Telefon (DE/Intl)" data-en="Phone (DE/Intl)">Telefon (DE/Intl)</span>
+              <span class="chip">DE Steuer-ID</span>
+              <span class="chip">USt-IdNr.</span>
+              <span class="chip" data-de="Kreditkarten" data-en="Credit Cards">Kreditkarten</span>
+              <span class="chip">IPv4</span>
+              <span class="chip" data-de="PLZ &amp; Adressen" data-en="Postal &amp; Street">PLZ &amp; Adressen</span>
+              <span class="chip" data-de="Namen" data-en="Person Names">Namen</span>
+              <span class="chip" data-de="Eigene Watchlist" data-en="Custom Watchlist">Eigene Watchlist</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 data-de="Unterstützte KI-Plattformen" data-en="Supported AI Platforms">Unterstützte KI-Plattformen</h3>
+            <p data-de="KlarShield fordert ausschließlich Zugriff auf diese vier KI-Domains an — niemals auf deinen restlichen Browser." data-en="KlarShield only requests access to these four AI domains — never to the rest of your browsing.">
+              KlarShield fordert ausschließlich Zugriff auf diese vier KI-Domains an — niemals auf deinen restlichen Browser.
+            </p>
+            <div class="chips">
+              <span class="chip">chatgpt.com</span>
+              <span class="chip">chat.openai.com</span>
+              <span class="chip">claude.ai</span>
+              <span class="chip">gemini.google.com</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-de="Fair &amp; transparent: Free vs. Pro" data-en="Simple &amp; transparent: Free vs. Pro">Fair &amp; transparent: Free vs. Pro</h2>
+          <p data-de="Starte dauerhaft kostenlos. Upgrade nur, wenn du unbegrenzte Watchlists und Profi-Workflows brauchst." data-en="Start free forever. Upgrade only when you need unlimited watchlists and power workflows.">
+            Starte dauerhaft kostenlos. Upgrade nur, wenn du unbegrenzte Watchlists und Profi-Workflows brauchst.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="plan" id="install-chrome">
+            <div>
+              <span class="plan-tag" data-de="Kostenlos" data-en="Free Forever">Kostenlos</span>
+              <h3>KlarShield Free</h3>
+              <p class="price">0 € <span data-de="/ dauerhaft kostenlos" data-en="/ forever">/ dauerhaft kostenlos</span></p>
+              <ul class="plan-list">
+                <li data-de="Alle Kern-Detektoren (E-Mail, IBAN, Steuer-ID, USt-IdNr., Telefon, Kreditkarte, IPv4)" data-en="All core detectors (Email, IBAN, Tax ID, VAT ID, Phone, Credit Card, IPv4)">Alle Kern-Detektoren (E-Mail, IBAN, Steuer-ID, USt-IdNr., Telefon, Kreditkarte, IPv4)</li>
+                <li data-de="ChatGPT, Claude &amp; Gemini direkt im Browser" data-en="ChatGPT, Claude &amp; Gemini support">ChatGPT, Claude &amp; Gemini direkt im Browser</li>
+                <li data-de="100 % lokaler Sitzungs-Tresor &amp; Zwei-Wege-Wiederherstellung" data-en="100% local session vault &amp; two-way reply restoration">100 % lokaler Sitzungs-Tresor &amp; Zwei-Wege-Wiederherstellung</li>
+                <li data-de="Schnell-Werkbank (Quick Mask / Unmask) im Popup" data-en="Quick Mask / Unmask workbench in popup">Schnell-Werkbank (Quick Mask / Unmask) im Popup</li>
+                <li data-de="Bis zu 5 eigene Watchlist-Begriffe" data-en="Up to 5 Custom Watchlist terms">Bis zu 5 eigene Watchlist-Begriffe</li>
+              </ul>
+            </div>
+            <!-- TODO: Replace href with your live Chrome Web Store / Edge Add-ons URL -->
+            <a class="btn btn-secondary" href="https://chromewebstore.google.com/" target="_blank" rel="noopener noreferrer" data-de="Im Chrome Web Store installieren" data-en="Install from Chrome Web Store">
+              Im Chrome Web Store installieren
+            </a>
+          </article>
+
+          <article class="plan plan-featured">
+            <div>
+              <span class="plan-tag" data-de="Für Profis &amp; Freelancer" data-en="For Pros &amp; Freelancers">Für Profis &amp; Freelancer</span>
+              <h3>KlarShield Pro</h3>
+              <p class="price">59 € <span data-de="/ Jahr (oder 9 € / Monat)" data-en="/ year (or €9 / month)">/ Jahr (oder 9 € / Monat)</span></p>
+              <ul class="plan-list">
+                <li data-de="Alles aus KlarShield Free — weiterhin 100 % lokal ohne Server" data-en="Everything in Free — still 100% local with zero servers">Alles aus KlarShield Free — weiterhin 100 % lokal ohne Server</li>
+                <li data-de="Unbegrenzte eigene Watchlist-Begriffe (Kunden, Projekte, Aktenzeichen)" data-en="Unlimited Custom Watchlist terms (clients, projects, case IDs)">Unbegrenzte eigene Watchlist-Begriffe (Kunden, Projekte, Aktenzeichen)</li>
+                <li data-de="Erweiterte DACH-Adress- &amp; Namenserkennung" data-en="Enhanced DACH address &amp; person name detection">Erweiterte DACH-Adress- &amp; Namenserkennung</li>
+                <li data-de="Priorisierte Updates bei UI-Änderungen von ChatGPT, Claude &amp; Gemini" data-en="Priority updates when ChatGPT, Claude, or Gemini update their UI">Priorisierte Updates bei UI-Änderungen von ChatGPT, Claude &amp; Gemini</li>
+                <li data-de="Sichere Rechnung &amp; Checkout über Merchant of Record (Lemon Squeezy / Paddle / Polar)" data-en="Invoice &amp; checkout handled securely via Merchant of Record (Lemon Squeezy / Paddle / Polar)">Sichere Rechnung &amp; Checkout über Merchant of Record (Lemon Squeezy / Paddle / Polar)</li>
+              </ul>
+            </div>
+            <!-- TODO: Replace href & data-checkout-url with your Lemon Squeezy / Paddle / Polar checkout link -->
+            <a class="btn btn-primary" href="#checkout-placeholder" data-checkout-url="https://[YOUR-MOR-STORE].lemonsqueezy.com/checkout" data-de="KlarShield Pro holen" data-en="Get KlarShield Pro">
+              KlarShield Pro holen
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy by Design -->
+    <section id="privacy" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-de="Privacy by Design — ehrlich und überprüfbar" data-en="Privacy by Design — honest and verifiable">Privacy by Design — ehrlich und überprüfbar</h2>
+          <p data-de="Datenschutz beginnt damit, dass deine Daten dein Gerät erst gar nicht verlassen." data-en="Privacy starts by never sending your data off your device in the first place.">
+            Datenschutz beginnt damit, dass deine Daten dein Gerät erst gar nicht verlassen.
+          </p>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <h3 data-de="Null Server, Null Telemetrie" data-en="Zero Servers, Zero Telemetry">Null Server, Null Telemetrie</h3>
+            <p data-de="KlarShield verarbeitet alle Texte direkt auf deinem Rechner. Es gibt kein Benutzerkonto, keine Analyse-Tools und keine Cloud-Datenbank. Temporäre Platzhalter-Zuordnungen verschwinden automatisch beim Schließen des Browsers." data-en="KlarShield processes all text directly on your machine. No user account, no analytics, and no cloud database. Temporary placeholder mappings vanish automatically when you close your browser.">
+              KlarShield verarbeitet alle Texte direkt auf deinem Rechner. Es gibt kein Benutzerkonto, keine Analyse-Tools und keine Cloud-Datenbank. Temporäre Platzhalter-Zuordnungen verschwinden automatisch beim Schließen des Browsers.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3 data-de="Vollständige Datenschutzerklärung" data-en="Full Privacy Policy">Vollständige Datenschutzerklärung</h3>
+            <p data-de="Lies unsere zweisprachige (DE/EN) Datenschutzerklärung ohne juristisches Versteckspiel." data-en="Read our bilingual (DE/EN) privacy policy written in plain language.">
+              Lies unsere zweisprachige (DE/EN) Datenschutzerklärung ohne juristisches Versteckspiel.
+            </p>
+            <p style="margin-top: 1rem;">
+              <a class="btn btn-secondary btn-sm" href="../privacy-policy.html" data-de="Datenschutzerklärung öffnen" data-en="Open Privacy Policy">Datenschutzerklärung öffnen</a>
+            </p>
+          </div>
+        </div>
+
+        <div class="notice-box" data-de="Ehrlicher Hinweis: KlarShield ist ein technisches Schutzwerkzeug nach dem Prinzip Privacy by Design, um versehentliche Datenabflüsse zu minimieren. Es ersetzt keine Rechtsberatung, keine DSGVO-Prüfung und keinen Auftragsverarbeitungsvertrag (AVV)." data-en="Honest note: KlarShield is a technical Privacy-by-Design safeguard that reduces accidental exposure of sensitive data. It does not replace legal advice, GDPR assessments, or data processing agreements.">
+          Ehrlicher Hinweis: KlarShield ist ein technisches Schutzwerkzeug nach dem Prinzip Privacy by Design, um versehentliche Datenabflüsse zu minimieren. Es ersetzt keine Rechtsberatung, keine DSGVO-Prüfung und keinen Auftragsverarbeitungsvertrag (AVV).
+        </div>
+      </div>
+    </section>
+
+    <!-- Impressum & Datenschutz Placeholders (German Nebengewerbe) -->
+    <section id="legal" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="support" data-de="Impressum, Datenschutz &amp; Support" data-en="Legal Notice (Impressum), Privacy &amp; Support">Impressum, Datenschutz &amp; Support</h2>
+        </div>
+
+        <div class="legal-grid">
+          <div class="legal-box">
+            <h3>Impressum (§ 5 DDG)</h3>
+            <p>
+              <strong>[DEIN VOR- UND NACHNAME / EINZELUNTERNEHMEN]</strong><br>
+              [STRASSE UND HAUSNUMMER]<br>
+              [PLZ UND ORT], Deutschland<br><br>
+              <strong>Kontakt:</strong><br>
+              E-Mail: [DEINE-KONTAKT-EMAIL@BEISPIEL.DE]<br>
+              Telefon: [OPTIONAL / TELEFONNUMMER]<br><br>
+              <strong>Umsatzsteuer:</strong><br>
+              [Kleinunternehmer gemäß § 19 UStG — oder USt-IdNr.: DE XXXXXXXXX]
+            </p>
+          </div>
+
+          <div class="legal-box">
+            <h3 data-de="Datenschutz &amp; Support" data-en="Privacy &amp; Support">Datenschutz &amp; Support</h3>
+            <p data-de="Diese statische Website setzt keine Cookies, lädt keine externen Schriftarten und nutzt kein Tracking. Details zur Browser-Erweiterung findest du in unserer Datenschutzerklärung." data-en="This static website sets no cookies, loads no external fonts, and uses zero tracking. See our Privacy Policy for full details about the browser extension.">
+              Diese statische Website setzt keine Cookies, lädt keine externen Schriftarten und nutzt kein Tracking. Details zur Browser-Erweiterung findest du in unserer Datenschutzerklärung.
+            </p>
+            <p style="margin-top: 0.75rem;">
+              <a href="../privacy-policy.html" data-de="→ Zur Datenschutzerklärung (DE / EN)" data-en="→ Read Privacy Policy (DE / EN)">→ Zur Datenschutzerklärung (DE / EN)</a><br>
+              <span data-de="Support-E-Mail: [DEINE-SUPPORT-EMAIL@BEISPIEL.DE]" data-en="Support email: [YOUR-SUPPORT-EMAIL@EXAMPLE.COM]">Support-E-Mail: [DEINE-SUPPORT-EMAIL@BEISPIEL.DE]</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span>&copy; 2026 KlarShield · 100 % Local AI Privacy</span>
+      <div class="footer-links">
+        <a href="../privacy-policy.html" data-de="Datenschutz" data-en="Privacy Policy">Datenschutz</a>
+        <a href="#legal" data-de="Impressum" data-en="Legal Notice">Impressum</a>
+        <a href="#pricing" data-de="Preise" data-en="Pricing">Preise</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const SAMPLES = {
+        de: "Bitte formuliere eine Zahlungserinnerung an Frau Anna Weber (anna.weber@muster-gmbh.de, Tel. +49 170 1234567) für die IBAN DE89370400440532013000 und USt-IdNr. DE123456789.",
+        en: "Please draft a payment reminder for Anna Weber (anna.weber@acme-corp.com, Phone +49 170 1234567) regarding IBAN DE89370400440532013000 and VAT ID DE123456789."
+      };
+
+      const REPLY_TEMPLATES = {
+        de: "Sehr geehrte(r) [PERSON_1],\n\nhiermit erinnern wir freundlich an die offene Rechnung zu USt-IdNr. [UST_ID_1]. Bitte überweisen Sie den Betrag auf [IBAN_1]. Bei Rückfragen erreichen wir Sie unter [EMAIL_1] oder [PHONE_1].",
+        en: "Dear [PERSON_1],\n\nThis is a friendly reminder regarding the open invoice for VAT ID [UST_ID_1]. Please transfer the amount to [IBAN_1]. We can reach you at [EMAIL_1] or [PHONE_1] if you have questions."
+      };
+
+      let currentLang = "de";
+      let lastMap = new Map();
+
+      const inputEl = document.getElementById("demo-input");
+      const outputEl = document.getElementById("demo-output");
+      const outputLabelEl = document.getElementById("demo-output-label");
+      const statusEl = document.getElementById("demo-status");
+      const countEl = document.getElementById("demo-count");
+      const btnDe = document.getElementById("btn-de");
+      const btnEn = document.getElementById("btn-en");
+
+      function escapeHtml(str) {
+        return str
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function maskText(text) {
+        const map = new Map();
+        const counters = {};
+        let result = text;
+
+        const rules = [
+          { type: "EMAIL", regex: /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g },
+          { type: "IBAN", regex: /\b[A-Z]{2}\d{2}(?:\s?\d{4}){4,5}(?:\s?\d{1,2})?\b/g },
+          { type: "UST_ID", regex: /\bDE\s?\d{9}\b/g },
+          { type: "PHONE", regex: /(?:\+49|0049|0)\s?(?:\(0\))?[\d\s/\-]{7,15}\d/g },
+          { type: "PERSON", regex: /\b(?:Frau|Herr|Mr\.?|Ms\.?|Mrs\.?)\s+[A-ZÄÖÜ][a-zäöüß]+\s+[A-ZÄÖÜ][a-zäöüß]+\b|\bAnna Weber\b/g }
+        ];
+
+        for (const rule of rules) {
+          result = result.replace(rule.regex, (match) => {
+            for (const [token, val] of map.entries()) {
+              if (val === match) return token;
+            }
+            counters[rule.type] = (counters[rule.type] || 0) + 1;
+            const token = `[${rule.type}_${counters[rule.type]}]`;
+            map.set(token, match);
+            return token;
+          });
+        }
+
+        lastMap = map;
+        return { masked: result, count: map.size };
+      }
+
+      function renderWithTokens(text) {
+        const safe = escapeHtml(text);
+        return safe.replace(/\[([A-Z_]+_\d+)\]/g, '<span class="token">[$1]</span>');
+      }
+
+      function runMask() {
+        const { masked, count } = maskText(inputEl.value);
+        outputEl.innerHTML = renderWithTokens(masked);
+        outputLabelEl.textContent = currentLang === "de"
+          ? "2. Was die KI sieht (maskiert)"
+          : "2. What the AI sees (masked)";
+        statusEl.textContent = currentLang === "de"
+          ? `${count} geschützt`
+          : `${count} masked`;
+        countEl.textContent = currentLang === "de"
+          ? `${count} Treffer lokal ersetzt`
+          : `${count} items masked locally`;
+      }
+
+      function runRestore() {
+        if (lastMap.size === 0) runMask();
+        let reply = REPLY_TEMPLATES[currentLang];
+        for (const [token, original] of lastMap.entries()) {
+          reply = reply.split(token).join(original);
+        }
+        outputEl.textContent = reply;
+        outputLabelEl.textContent = currentLang === "de"
+          ? "3. KI-Antwort lokal wiederhergestellt"
+          : "3. AI reply restored locally";
+        statusEl.textContent = currentLang === "de" ? "Wiederhergestellt" : "Restored";
+      }
+
+      function setLang(lang) {
+        currentLang = lang;
+        document.documentElement.lang = lang;
+        btnDe.setAttribute("aria-pressed", String(lang === "de"));
+        btnEn.setAttribute("aria-pressed", String(lang === "en"));
+
+        document.querySelectorAll("[data-de][data-en]").forEach((el) => {
+          el.textContent = el.getAttribute(lang === "de" ? "data-de" : "data-en");
+        });
+
+        if (inputEl.value === SAMPLES.de || inputEl.value === SAMPLES.en) {
+          inputEl.value = SAMPLES[lang];
+        }
+        runMask();
+      }
+
+      btnDe.addEventListener("click", () => setLang("de"));
+      btnEn.addEventListener("click", () => setLang("en"));
+      document.getElementById("btn-mask").addEventListener("click", runMask);
+      document.getElementById("btn-restore").addEventListener("click", runRestore);
+
+      runMask();
+    })();
+  </script>
+</body>
+</html>
