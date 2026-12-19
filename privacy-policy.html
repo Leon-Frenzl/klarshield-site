@@ -4,49 +4,59 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Datenschutzerklärung &amp; Privacy Policy — KlarShield</title>
-  <meta name="description" content="KlarShield Privacy Policy (DE/EN): 100% local PII masking in your browser. Zero servers, zero telemetry, zero data collection.">
+  <meta name="description" content="KlarShield Datenschutzerklärung & Privacy Policy (DE/EN): 100 % lokale PII-Maskierung im Browser. Keine Server, kein Tracking, keine Datenerhebung.">
   <style>
     :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
-      --accent: #0f766e;
-      --accent-soft: #ccfbf1;
-      --accent-text: #115e59;
-      --warn-bg: #fffbeb;
-      --warn-border: #fde68a;
-      --warn-text: #92400e;
+      color-scheme: light dark;
+      --ground: oklch(0.985 0.004 220);
+      --surface: oklch(0.995 0.002 220);
+      --recessed: oklch(0.955 0.007 220);
+      --hairline: oklch(0.875 0.009 225);
+      --ink: oklch(0.19 0.014 240);
+      --ink-muted: oklch(0.45 0.013 235);
+      --accent: oklch(0.45 0.11 174);
+      --accent-fg: oklch(0.985 0.004 174);
+      --accent-soft: oklch(0.935 0.036 174);
+      --accent-ink: oklch(0.31 0.085 174);
+      --proof-bg: oklch(0.955 0.032 82);
+      --proof-border: oklch(0.82 0.07 80);
+      --proof-ink: oklch(0.38 0.095 68);
       --radius: 12px;
     }
 
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #0b1120;
-        --surface: #111827;
-        --text: #f1f5f9;
-        --muted: #94a3b8;
-        --border: #1e293b;
-        --accent: #2dd4bf;
-        --accent-soft: #134e4a;
-        --accent-text: #ccfbf1;
-        --warn-bg: #1f1a0c;
-        --warn-border: #78350f;
-        --warn-text: #fde68a;
+        --ground: oklch(0.155 0.015 245);
+        --surface: oklch(0.195 0.016 245);
+        --recessed: oklch(0.235 0.018 245);
+        --hairline: oklch(0.30 0.016 245);
+        --ink: oklch(0.945 0.006 225);
+        --ink-muted: oklch(0.74 0.012 230);
+        --accent: oklch(0.72 0.115 174);
+        --accent-fg: oklch(0.15 0.025 180);
+        --accent-soft: oklch(0.25 0.045 176);
+        --accent-ink: oklch(0.88 0.065 174);
+        --proof-bg: oklch(0.23 0.032 76);
+        --proof-border: oklch(0.44 0.07 74);
+        --proof-ink: oklch(0.88 0.075 82);
       }
     }
 
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
 
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      background: var(--ground);
+      color: var(--ink);
       line-height: 1.65;
+      font-size: 16px;
       -webkit-font-smoothing: antialiased;
     }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
     .wrap {
       max-width: 820px;
@@ -60,8 +70,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
-      padding-bottom: 1.5rem;
-      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--hairline);
       margin-bottom: 2rem;
     }
 
@@ -70,9 +80,19 @@
       align-items: center;
       gap: 0.65rem;
       font-weight: 700;
-      font-size: 1.15rem;
-      color: var(--text);
+      font-size: 1.1rem;
+      color: var(--ink);
       text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: var(--accent-fg);
     }
 
     .lang-nav {
@@ -81,137 +101,125 @@
     }
 
     .lang-nav a {
-      padding: 0.4rem 0.85rem;
-      border-radius: 999px;
-      border: 1px solid var(--border);
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      border: 1px solid var(--hairline);
       background: var(--surface);
-      color: var(--text);
+      color: var(--ink);
       text-decoration: none;
       font-size: 0.875rem;
       font-weight: 600;
     }
 
-    .lang-nav a:hover,
-    .lang-nav a:focus-visible {
+    .lang-nav a:hover {
       border-color: var(--accent);
       color: var(--accent);
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
     }
 
-    .pill {
-      display: inline-block;
-      padding: 0.25rem 0.7rem;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent-text);
-      font-size: 0.8rem;
-      font-weight: 600;
-      margin-bottom: 0.75rem;
+    h1 {
+      margin: 0 0 0.4rem;
+      font-size: clamp(1.7rem, 3.2vw, 2.25rem);
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    .meta {
+      margin: 0 0 2rem;
+      color: var(--ink-muted);
+      font-size: 0.92rem;
     }
 
     .card {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid var(--hairline);
       border-radius: var(--radius);
       padding: 1.75rem;
-      margin-bottom: 2rem;
-    }
-
-    h1 {
-      margin: 0 0 0.5rem;
-      font-size: 1.85rem;
-      line-height: 1.25;
+      margin-bottom: 1.75rem;
     }
 
     h2 {
-      margin-top: 0;
-      font-size: 1.4rem;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 0.6rem;
+      margin: 0 0 1.25rem;
+      font-size: 1.35rem;
+      letter-spacing: -0.02em;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--hairline);
     }
 
     h3 {
-      margin: 1.5rem 0 0.5rem;
-      font-size: 1.05rem;
+      margin: 1.4rem 0 0.45rem;
+      font-size: 1.04rem;
     }
 
-    p, li {
-      color: var(--muted);
-    }
-
-    strong {
-      color: var(--text);
-    }
+    p { margin: 0 0 0.85rem; }
+    ul { margin: 0 0 0.95rem; padding-left: 1.3rem; }
+    li { margin-bottom: 0.4rem; }
 
     code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.9em;
-      padding: 0.12rem 0.35rem;
+      font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      padding: 0.1rem 0.35rem;
       border-radius: 4px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--text);
+      background: var(--recessed);
     }
 
     .notice {
-      background: var(--warn-bg);
-      border: 1px solid var(--warn-border);
-      color: var(--warn-text);
+      margin: 1.25rem 0;
       padding: 1rem 1.15rem;
       border-radius: 8px;
-      margin-top: 1.25rem;
-      font-size: 0.94rem;
-    }
-
-    .notice strong {
-      color: inherit;
-    }
-
-    .meta {
-      font-size: 0.9rem;
-      color: var(--muted);
-      margin-bottom: 1.5rem;
+      background: var(--proof-bg);
+      border: 1px solid var(--proof-border);
+      color: var(--proof-ink);
+      font-size: 0.92rem;
     }
 
     footer {
-      text-align: center;
-      font-size: 0.875rem;
-      color: var(--muted);
-      padding-top: 1rem;
-    }
-
-    footer a {
-      color: var(--accent);
-      text-decoration: none;
+      margin-top: 2rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--hairline);
+      color: var(--ink-muted);
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
     }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
-      <a class="brand" href="./landing/index.html" aria-label="KlarShield Home">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M12 2L4 5.5V11.5C4 16.7 7.4 21.4 12 22.8C16.6 21.4 20 16.7 20 11.5V5.5L12 2Z" fill="#0f766e"/>
-          <path d="M9 12.2L11.1 14.3L15.4 9.8" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2.5L4.5 5.8V11.5C4.5 16.4 7.7 20.8 12 22.2C16.3 20.8 19.5 16.4 19.5 11.5V5.8L12 2.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M8.8 12.2L11 14.4L15.4 9.8" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
         <span>KlarShield</span>
       </a>
-      <nav class="lang-nav" aria-label="Language selection">
+      <nav class="lang-nav" aria-label="Sprache / Language">
         <a href="#de">Deutsch (DE)</a>
         <a href="#en">English (EN)</a>
       </nav>
     </header>
 
     <main>
-      <span class="pill">100 % Local · Zero Servers · Zero Tracking</span>
       <h1>Datenschutzerklärung &amp; Privacy Policy</h1>
-      <p class="meta">Zuletzt aktualisiert / Last updated: <strong>2026-12-19</strong></p>
+      <p class="meta">Stand / Last updated: <strong>2026-12-19</strong> · 100 % lokale Verarbeitung ohne Server &amp; ohne Tracking</p>
 
       <section id="de" class="card" lang="de">
         <h2>Deutsch — Datenschutzerklärung für KlarShield</h2>
 
-        <h3>1. Grundsatz: 100 % lokale Verarbeitung</h3>
+        <h3>1. Verantwortlicher</h3>
+        <p>
+          <strong>Leon-Pascal Frenzl</strong><br>
+          Am Rabenberg 1<br>
+          95173 Schönwald, Deutschland<br>
+          E-Mail: <a href="mailto:leonfrenzl+klarshield@googlemail.com">leonfrenzl+klarshield@googlemail.com</a><br>
+          Steuerstatus: Kleinunternehmer gemäß § 19 UStG
+        </p>
+
+        <h3>2. Grundsatz der Browser-Erweiterung: 100 % lokale Verarbeitung</h3>
         <p>KlarShield ist eine Browser-Erweiterung nach dem Prinzip <strong>Privacy by Design</strong>. Alle Texte, Eingaben, erkannten sensiblen Daten und Platzhalter werden <strong>ausschließlich lokal auf deinem Gerät</strong> verarbeitet.</p>
         <ul>
           <li><strong>Keine Server:</strong> KlarShield betreibt keine Backend-Server zur Textverarbeitung.</li>
@@ -219,82 +227,75 @@
           <li><strong>Kein Tracking:</strong> KlarShield verwendet keine Analyse-Tools, keine Telemetrie, keine Werbe-Cookies und keine Drittanbieter-Skripte.</li>
         </ul>
 
-        <h3>2. Welche Daten lokal auf deinem Gerät gespeichert werden</h3>
+        <h3>3. Lokal gespeicherte Daten im Browser</h3>
         <ul>
-          <li><strong>Einstellungen &amp; eigene Watchlist (lokaler Gerätespeicher):</strong> Deine gewählten Erkennungskategorien, selbst hinzugefügte vertrauliche Begriffe, deine Spracheinstellung und ein optionaler Pro-Lizenzstatus werden ausschließlich lokal im Browser gespeichert. Es findet keine Cloud-Synchronisierung statt.</li>
-          <li><strong>Temporäre Platzhalter-Zuordnungen (Sitzungsspeicher):</strong> Um Originalwerte in KI-Antworten lokal wiederherzustellen, speichert KlarShield Zuordnungen wie <code>[PERSON_1]</code> ausschließlich im flüchtigen Sitzungsspeicher des Browsers. Diese Daten werden automatisch gelöscht, sobald du den Browser schließt oder die Sitzung leerst.</li>
+          <li><strong>Einstellungen &amp; eigene Watchlist (<code>chrome.storage.local</code>):</strong> Deine gewählten Erkennungskategorien, selbst hinzugefügte vertrauliche Begriffe, deine Spracheinstellung und ein optionaler Pro-Lizenzstatus werden ausschließlich lokal im Browser gespeichert. Es findet keine Cloud-Synchronisierung statt.</li>
+          <li><strong>Temporäre Platzhalter-Zuordnungen (<code>chrome.storage.session</code>):</strong> Um Originalwerte in KI-Antworten lokal wiederherzustellen, speichert KlarShield Zuordnungen wie <code>[PERSON_1]</code> ausschließlich im flüchtigen Sitzungsspeicher des Browsers. Diese Daten werden automatisch gelöscht, sobald du den Browser schließt oder den Sitzungs-Tresor leerst.</li>
         </ul>
 
-        <h3>3. Eingeschränkter Website-Zugriff</h3>
+        <h3>4. Eingeschränkter Website-Zugriff</h3>
         <p>KlarShield greift ausschließlich auf folgende KI-Chat-Domains zu: <code>chatgpt.com</code>, <code>chat.openai.com</code>, <code>claude.ai</code> und <code>gemini.google.com</code>. Der Zugriff dient ausschließlich der lokalen Maskierung vor dem Absenden und der lokalen Wiederherstellung in Antworten. Andere Websites oder der Browserverlauf werden nicht gelesen.</p>
 
-        <h3>4. Optionale Pro-Lizenz (Zahlungsabwicklung)</h3>
-        <p>Wenn du auf unserer Website ein freiwilliges Pro-Upgrade erwirbst, erfolgt die Zahlungsabwicklung vollständig extern über unseren Merchant of Record (<strong>[Lemon Squeezy / Paddle / Polar]</strong>). Die Browser-Erweiterung selbst erhebt und verarbeitet keine Zahlungsdaten.</p>
+        <h3>5. Hosting dieser Website (GitHub Pages)</h3>
+        <p>Diese statische Informationsseite wird über <strong>GitHub Pages</strong> (GitHub, Inc. / GitHub B.V.) bereitgestellt. Beim Aufruf der Website verarbeitet der Hoster aus technischen Gründen Server-Logdaten (z. B. IP-Adresse, Zeitpunkt, Browsertyp) zur sicheren Auslieferung (Art. 6 Abs. 1 lit. f DSGVO). Wir selbst setzen auf dieser Seite keine Cookies, keine externen Schriftarten und kein Tracking ein.</p>
 
-        <h3>5. Datenweitergabe</h3>
-        <p>KlarShield verkauft, vermietet oder teilt keinerlei Daten mit Dritten.</p>
+        <h3>6. Optionale Pro-Lizenz &amp; Zahlungsabwicklung über Stripe</h3>
+        <p>Wenn du freiwillig eine Pro-Lizenz erwirbst, erfolgt die Zahlungsabwicklung extern über <strong>Stripe</strong> (Stripe Payments Europe, Ltd., 1 Grand Canal Street Lower, Grand Canal Dock, Dublin, Irland). Rechtsgrundlage ist die Vertragserfüllung (Art. 6 Abs. 1 lit. b DSGVO) sowie gesetzliche Aufbewahrungspflichten (Art. 6 Abs. 1 lit. c DSGVO). Die Browser-Erweiterung selbst erhebt und überträgt keine Zahlungsdaten.</p>
 
-        <h3>6. Speicherdauer und Löschung</h3>
-        <p>Sitzungszuordnungen werden beim Schließen des Browsers oder per Klick auf „Sitzung leeren“ sofort entfernt. Lokale Einstellungen und deine Watchlist kannst du jederzeit zurücksetzen oder durch Deinstallation der Erweiterung vollständig löschen.</p>
+        <h3>7. Speicherdauer, Löschung &amp; Betroffenenrechte</h3>
+        <p>Sitzungszuordnungen in KlarShield werden beim Schließen des Browsers oder per Klick auf „Tresor leeren“ sofort gelöscht. Lokale Einstellungen kannst du jederzeit durch Deinstallation entfernen. Sofern du uns per E-Mail kontaktierst oder eine Lizenz erwirbst, stehen dir die Rechte nach DSGVO auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit sowie Beschwerde bei einer Datenschutzaufsichtsbehörde zu.</p>
 
         <div class="notice">
-          <strong>Ehrlicher Hinweis zu Privacy by Design:</strong> KlarShield ist ein technisches Schutzwerkzeug, das hilft, versehentliche Eingaben personenbezogener Daten in KI-Tools zu reduzieren. KlarShield ist <strong>keine Rechtsberatung</strong> und stellt für sich genommen keine rechtliche DSGVO-Garantie dar. Prüfe sensible Eingaben stets eigenverantwortlich.
+          <strong>Ehrlicher Hinweis:</strong> KlarShield ist ein technisches Schutzwerkzeug (Privacy by Design), um versehentliche Eingaben personenbezogener Daten in KI-Tools zu reduzieren. KlarShield ist <strong>keine Rechtsberatung</strong> und stellt für sich genommen keine rechtliche DSGVO-Garantie dar.
         </div>
-
-        <h3>7. Änderungen &amp; Kontakt</h3>
-        <p>Bei Änderungen der Datenverarbeitung aktualisieren wir diese Seite und das Datum oben. Verantwortlicher Kontakt:</p>
-        <p>
-          <strong>[DEIN VOR- UND NACHNAME / FIRMENNAME]</strong><br>
-          [STRASSE UND HAUSNUMMER], [PLZ UND ORT], Deutschland<br>
-          E-Mail: <strong>[DEINE-KONTAKT-EMAIL@BEISPIEL.DE]</strong>
-        </p>
       </section>
 
       <section id="en" class="card" lang="en">
         <h2>English — Privacy Policy for KlarShield</h2>
 
-        <h3>1. Core Principle: 100% Local Processing</h3>
-        <p>KlarShield is built following <strong>Privacy by Design</strong>. All text inspection, pseudonymization, and reply restoration takes place <strong>strictly locally on your device</strong>.</p>
+        <h3>1. Controller</h3>
+        <p>
+          <strong>Leon-Pascal Frenzl</strong><br>
+          Am Rabenberg 1<br>
+          95173 Schönwald, Germany<br>
+          Email: <a href="mailto:leonfrenzl+klarshield@googlemail.com">leonfrenzl+klarshield@googlemail.com</a>
+        </p>
+
+        <h3>2. Core Principle: 100% Local Processing</h3>
+        <p>KlarShield is built following <strong>Privacy by Design</strong>. All text inspection, pseudonymization, and reply restoration happens <strong>strictly locally on your device</strong>.</p>
         <ul>
           <li><strong>Zero servers:</strong> KlarShield runs no backend servers to process your prompts or AI responses.</li>
           <li><strong>Zero transmission:</strong> Your prompts, personal details, and placeholder mappings are never transmitted off your device by KlarShield.</li>
           <li><strong>Zero tracking:</strong> KlarShield contains no analytics, no telemetry, no advertising cookies, and no third-party tracking scripts.</li>
         </ul>
 
-        <h3>2. What Data Stays on Your Device</h3>
+        <h3>3. Data Stored Locally on Your Device</h3>
         <ul>
-          <li><strong>Preferences &amp; Custom Watchlist (local device storage):</strong> Your enabled detection categories, user-defined confidential terms, preferred language, and optional Pro license status are stored strictly on your device. Nothing is synced to external cloud servers.</li>
-          <li><strong>Temporary Placeholder Mappings (browser session memory):</strong> To restore original values locally in AI answers, KlarShield holds mappings such as <code>[PERSON_1]</code> solely in temporary browser session memory. This data is erased automatically when you close your browser or clear the session.</li>
+          <li><strong>Preferences &amp; Custom Watchlist (<code>chrome.storage.local</code>):</strong> Your enabled detection categories, custom terms, language preference, and optional local Pro license status stay strictly on your device. Nothing is synced to cloud servers.</li>
+          <li><strong>Temporary Placeholder Mappings (<code>chrome.storage.session</code>):</strong> To restore original values locally in AI answers, KlarShield holds mappings such as <code>[PERSON_1]</code> solely in temporary browser session memory, which clears automatically when you close your browser or clear the vault.</li>
         </ul>
 
-        <h3>3. Strictly Scoped Website Access</h3>
-        <p>KlarShield only operates on four AI chat websites: <code>chatgpt.com</code>, <code>chat.openai.com</code>, <code>claude.ai</code>, and <code>gemini.google.com</code>. Access is used exclusively to mask sensitive data before submission and restore placeholders locally in AI replies. KlarShield never reads other websites or your browsing history.</p>
+        <h3>4. Strictly Scoped Website Access</h3>
+        <p>KlarShield only operates on four AI chat domains: <code>chatgpt.com</code>, <code>chat.openai.com</code>, <code>claude.ai</code>, and <code>gemini.google.com</code>. Access is used exclusively to mask sensitive data before submission and restore placeholders locally in AI replies. KlarShield never reads other websites or browsing history.</p>
 
-        <h3>4. Optional Pro License (External Checkout)</h3>
-        <p>If you choose to purchase a Pro license on our website, payment processing is handled externally by our Merchant of Record (<strong>[Lemon Squeezy / Paddle / Polar]</strong>). The KlarShield extension itself never collects or handles payment information.</p>
+        <h3>5. Website Hosting (GitHub Pages)</h3>
+        <p>This static website is hosted on <strong>GitHub Pages</strong>. Standard technical server logs (such as IP address and request timestamp) may be processed by GitHub to deliver the site securely (Art. 6(1)(f) GDPR). We do not use cookies, external fonts, or analytics on this website.</p>
 
-        <h3>5. Data Sharing</h3>
-        <p>KlarShield does not sell, rent, or share any user data with third parties.</p>
+        <h3>6. Optional Pro License &amp; Stripe Payment Processing</h3>
+        <p>If you choose to purchase an optional Pro license, payment processing and invoicing are handled externally by <strong>Stripe</strong> (Stripe Payments Europe, Ltd., Dublin, Ireland) for contract fulfillment (Art. 6(1)(b) GDPR) and statutory tax retention (Art. 6(1)(c) GDPR). The KlarShield extension itself never collects or transmits payment information.</p>
 
-        <h3>6. Data Retention and Deletion</h3>
-        <p>Session mappings are automatically cleared when your browser closes or whenever you click clear session. Local preferences and Watchlist terms remain on your device until you reset them or uninstall the extension.</p>
+        <h3>7. Data Retention &amp; Your Rights</h3>
+        <p>Session mappings are erased automatically when your browser closes or when you clear the vault. Local settings are removed when you uninstall the extension. For any inquiries or GDPR data subject requests (access, rectification, erasure, portability), contact <a href="mailto:leonfrenzl+klarshield@googlemail.com">leonfrenzl+klarshield@googlemail.com</a>.</p>
 
         <div class="notice">
-          <strong>Honest Privacy-by-Design Disclaimer:</strong> KlarShield is a technical privacy safeguard designed to reduce accidental exposure of sensitive information in AI chats. It is <strong>not legal advice</strong> and does not by itself guarantee legal GDPR compliance. Always review sensitive prompts before sending.
+          <strong>Honest Disclaimer:</strong> KlarShield is a technical Privacy-by-Design safeguard that reduces accidental exposure of sensitive information in AI chats. It is <strong>not legal advice</strong> and does not by itself guarantee legal GDPR compliance.
         </div>
-
-        <h3>7. Updates &amp; Contact</h3>
-        <p>If KlarShield's privacy practices ever change, we will update this page and its date above. For privacy inquiries, contact:</p>
-        <p>
-          <strong>[YOUR NAME / BUSINESS NAME]</strong><br>
-          [STREET ADDRESS], [POSTAL CODE, CITY], Germany<br>
-          Email: <strong>[YOUR-CONTACT-EMAIL@EXAMPLE.COM]</strong>
-        </p>
       </section>
     </main>
 
     <footer>
-      <p>&copy; 2026 KlarShield · <a href="./landing/index.html">Back to KlarShield</a></p>
+      <span>&copy; 2026 KlarShield · Leon-Pascal Frenzl</span>
+      <a href="./index.html">Zurück zu KlarShield / Back to KlarShield</a>
     </footer>
   </div>
 </body>
